@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.spline7.chainlink" android:versionCode="3" android:versionName="0.3">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <!-- There is deliberately no INTERNET permission. -->
+    <uses-permission android:name="android.permission.NFC" />
+    <!-- Lets the in-app Uninstall button open Android's own uninstall prompt. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-feature android:name="android.hardware.nfc" android:required="true" />
+    <application android:label="Chainlink" android:icon="@drawable/icon"
+        android:allowBackup="false" android:theme="@style/App">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".BlockService" android:exported="true"
+            android:label="Chainlink site blocking"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/service" />
+        </service>
+        <receiver android:name=".Admin" android:exported="true" android:label="Chainlink"
+            android:description="@string/admin_description"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data android:name="android.app.device_admin" android:resource="@xml/admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

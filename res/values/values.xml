@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Each marker must stay word for word inside its description: BlockService looks for it. -->
+    <string name="service_marker">Chainlink reads the address bar in Chrome and Firefox</string>
+    <string name="service_description">Chainlink reads the address bar in Chrome and Firefox and covers the page when a site is on your blocklist. While your phone is linked, it also closes the Settings screens that would turn Chainlink off. Nothing is recorded, and the app has no internet access.</string>
+    <string name="admin_marker">Stops Chainlink being uninstalled</string>
+    <string name="admin_description">Stops Chainlink being uninstalled while it is active. It has no other powers: it cannot lock, erase or change your phone.</string>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#2F6F62</item>
+        <item name="android:statusBarColor">#FAFAFA</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
